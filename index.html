@@ -79,7 +79,7 @@ async function sendChat(){
 let inp=document.getElementById('chatInput');let msg=inp.value;if(!msg)return;
 let box=document.getElementById('chatMsgs');box.innerHTML+='<div><b>أنت:</b> '+msg+'</div>';inp.value='';
 try{
-let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GROQ_API_KEY},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'user',content:msg}]})});
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GROQ_API_KEY},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'user',content:msg}]})});
 let d=await r.json();let rep=d.choices[0].message.content;box.innerHTML+='<div><b>JOMA:</b> '+rep+'</div>';
 }catch(e){box.innerHTML+='<div>صار خطأ، حاولي تاني</div>';}
 box.scrollTop=box.scrollHeight;
