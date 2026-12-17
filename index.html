@@ -69,5 +69,21 @@ render();
 Pi.init({version:"2.0", sandbox:false});
 document.getElementById('msg').innerText='أهلا بيك في JOMA 💜 اختاري منتج';
 </script>
+<div id="jomaChat" style="position:fixed;bottom:15px;right:15px;width:300px;background:white;border-radius:15px;box-shadow:0 0 15px #aaa;z-index:9999;overflow:hidden;font-family:sans-serif">
+<div style="background:#6a1b9a;color:white;padding:10px;font-weight:bold">💬 مساعد JOMA</div>
+<div id="chatMsgs" style="height:200px;overflow:auto;padding:10px;font-size:14px"></div>
+<div style="display:flex;padding:8px"><input id="chatInput" placeholder="اكتبي هنا..." style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px"><button onclick="sendChat()" style="background:#6a1b9a;color:white;border:none;padding:8px 12px;border-radius:8px;margin-right:5px">إرسال</button></div>
+</div>
+<script>
+async function sendChat(){
+let inp=document.getElementById('chatInput');let msg=inp.value;if(!msg)return;
+let box=document.getElementById('chatMsgs');box.innerHTML+='<div><b>أنت:</b> '+msg+'</div>';inp.value='';
+try{
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GROQ_API_KEY},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'user',content:msg}]})});
+let d=await r.json();let rep=d.choices[0].message.content;box.innerHTML+='<div><b>JOMA:</b> '+rep+'</div>';
+}catch(e){box.innerHTML+='<div>صار خطأ، حاولي تاني</div>';}
+box.scrollTop=box.scrollHeight;
+}
+</script>
 </body>
 </html>
