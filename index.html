@@ -96,4 +96,18 @@ let rep=await r.text();box.innerHTML+='<div><b>JOMA:</b> '+rep+'</div>';
 box.scrollTop=box.scrollHeight;
 }
 </script>
-</html>
+</html><script>
+function sendChat(){
+let inp=document.getElementById('chatInput');let msg=inp.value.trim();if(!msg)return;
+let box=document.getElementById('chatMsgs');
+box.innerHTML+='<div><b>أنت:</b> '+msg+'</div>';inp.value='';
+let m=msg.toLowerCase();let rep='أهلاً بيك في متجر JOMA 💜 شن تبي تعرف؟ اسألني على الأسعار أو التوصيل';
+if(m.includes('مرحبا')||m.includes('سلام')||m.includes('هلا')) rep='مرحبتين بيك في JOMA 💜 كيف نقدر نساعدك؟ عندنا هودي بـ 5 Pi وتيشيرت بـ 2 Pi';
+else if(m.includes('سعر')||m.includes('بكم')||m.includes('كم')) rep='الأسعار: هودي JOMA بـ 5 Pi، تيشيرت JOMA بـ 2 Pi، وشنطة بـ 4 Pi. كلها بالـ Pi ✅';
+else if(m.includes('توصيل')||m.includes('شحن')) rep='التوصيل داخل سبها متوفر، وراسلينا على واتساب نأكدولك الطلب 💜';
+else if(m.includes('هودي')) rep='هودي JOMA بـ 5 Pi، خامة ثقيلة ومريحة، متوفر باللون الرمادي. تبي تضيفه للسلة؟';
+else if(m.includes('تيشيرت')) rep='تيشيرت JOMA بـ 2 Pi، قطن 100%، متوفر أبيض وأسود';
+else if(m.includes('شكرا')) rep='العفو 💜 نورتينا، أي وقت تحتاجيني اكتبيلي';
+box.innerHTML+='<div><b>JOMA:</b> '+rep+'</div>';box.scrollTop=box.scrollHeight;
+}
+</script>
