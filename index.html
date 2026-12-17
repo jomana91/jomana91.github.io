@@ -85,5 +85,15 @@ let d=await r.json();let rep=d.choices[0].message.content;box.innerHTML+='<div><
 box.scrollTop=box.scrollHeight;
 }
 </script>
-</body>
+</body><script>
+async function sendChat(){
+let inp=document.getElementById('chatInput');let msg=inp.value;if(!msg)return;
+let box=document.getElementById('chatMsgs');box.innerHTML+='<div><b>أنت:</b> '+msg+'</div>';inp.value='';
+try{
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(msg));
+let rep=await r.text();box.innerHTML+='<div><b>JOMA:</b> '+rep+'</div>';
+}catch(e){box.innerHTML+='<div>صار خطأ، حاولي تاني</div>';}
+box.scrollTop=box.scrollHeight;
+}
+</script>
 </html>
